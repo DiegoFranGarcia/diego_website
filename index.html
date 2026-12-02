@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="images/main/wave_icon.webp" type="image/png">
+    <link rel="icon" href="images/main/Missouri_Tigers_old_logo.svg.png" type="image/png">
     <title>Diego Garcia</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,6 +56,39 @@
         <p class="section-subtitle">More details and information about my projects can be found through my GitHub</p>
 
         <div class="card-grid">
+        <!-- EarningsWatch -->
+        <div class="glass-card" data-link="https://diegofrangarcia.github.io/Earnings-Watch/" data-repo="https://github.com/DiegoFranGarcia/Earnings-Watch">
+            <div class="project-card">
+                <div class="project-gallery">
+                    <button class="proj-arrow proj-prev" aria-label="Previous slide">‹</button>
+                    <img src="images/earningswatch/ew1.png" alt="EarningsWatch screener" class="proj-slide active">
+                    <img src="images/earningswatch/ew2.png" alt="EarningsWatch company page" class="proj-slide">
+                    <img src="images/earningswatch/ew3.png" alt="EarningsWatch pipeline record" class="proj-slide">
+                    <img src="images/earningswatch/ew4.png" alt="EarningsWatch SQL in the browser" class="proj-slide">
+                    <img src="images/earningswatch/ew5.png" alt="EarningsWatch pipeline record" class="proj-slide">
+                    <img src="images/earningswatch/ew6.png" alt="EarningsWatch SQL in the browser" class="proj-slide">
+                    <button class="proj-arrow proj-next" aria-label="Next slide">›</button>
+                </div>
+                <div class="project-info">
+                    <h3>EarningsWatch</h3>
+                    <p>
+                        EarningsWatch flags public companies whose reported profits are outrunning their cash. It screens 17 years of SEC filings,
+                        more than 188 million financial statement numbers, for companies whose income is rising while their operating cash flow is not,
+                        a pattern accounting research links to lower-quality earnings and later restatements.
+                    </p>
+                    <p>
+                        The whole pipeline runs itself every business-day morning in under 10 minutes. Airflow pulls new filings from SEC EDGAR into S3,
+                        Spark on AWS EMR Serverless converts them to Parquet, Snowflake loads them, and dbt models and tests the warehouse. A circuit
+                        breaker keeps bad data off the site, which only updates after every test passes.
+                    </p>
+                    <p>
+                        The public site, built with SvelteKit, includes a screener, a page for every company, restatement and filing timeliness analysis,
+                        a record of the pipeline's own runs, and SQL you can run against the data right in your browser.
+                    </p>
+                </div>
+            </div>
+        </div>
+
         <div class="glass-card">
             <div class="project-card">
                 <div class="project-info">
@@ -245,18 +278,22 @@
         <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <button class="modal-close" type="button" data-close aria-label="Close">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-            </button>            <div class="modal-viewer">
+            </button>
+            <div class="modal-viewer">
                 <button class="modal-arrow modal-prev" type="button" aria-label="Previous photo">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-                </button>                <img class="modal-image" src="" alt="">
+                </button>
+                <img class="modal-image" src="" alt="">
                 <button class="modal-arrow modal-next" type="button" aria-label="Next photo">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-                </button>                <span class="modal-counter"></span>
+                </button>
+                <span class="modal-counter"></span>
             </div>
             <div class="modal-thumbs"></div>
             <div class="modal-body">
                 <h3 id="modalTitle"></h3>
                 <div class="modal-text"></div>
+                <div class="modal-links"></div>
             </div>
         </div>
     </div>

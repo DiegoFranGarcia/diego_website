@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalPrev = modal.querySelector('.modal-prev');
   const modalNext = modal.querySelector('.modal-next');
   const modalClose = modal.querySelector('.modal-close');
+  const modalLinks = modal.querySelector('.modal-links');
   let photos = [];
   let photoIdx = 0;
   let lastFocused = null;
@@ -105,6 +106,21 @@ document.addEventListener('DOMContentLoaded', () => {
     modalThumbs.hidden = !multiple;
     modalCounter.hidden = !multiple;
 
+    // Optional links: data-link (live site) and data-repo (code) on the card
+    modalLinks.innerHTML = '';
+    [['link', 'Visit live site', 'modal-link primary'], ['repo', 'View code on GitHub', 'modal-link']].forEach(([key, label, cls]) => {
+      const url = card.dataset[key];
+      if (!url) return;
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.className = cls;
+      a.innerHTML = `${label}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>`;
+      modalLinks.appendChild(a);
+    });
+    modalLinks.hidden = modalLinks.children.length === 0;
+
     lastFocused = document.activeElement;
     showPhoto(startIdx);
     modal.classList.add('open');
@@ -145,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowRight' && photos.length > 1) showPhoto(photoIdx + 1);
     // Keep Tab focus inside the modal
     if (e.key === 'Tab') {
-      const focusable = Array.from(modal.querySelectorAll('button:not([hidden])'))
+      const focusable = Array.from(modal.querySelectorAll('button:not([hidden]), a[href]'))
         .filter(el => el.offsetParent !== null);
       const first = focusable[0];
       const last = focusable[focusable.length - 1];

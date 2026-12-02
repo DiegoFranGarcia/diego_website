@@ -59,7 +59,7 @@ header a {
   font-family: var(--font-display);
   color: rgba(255, 255, 255, 0.92);
   font-weight: 600;
-  font-size: 1.45rem;
+  font-size: 1.25rem;
   letter-spacing: -0.01em;
   text-decoration: none;
   position: relative;
@@ -389,6 +389,11 @@ p {
   overflow: hidden;
 }
 
+.card-grid .project-info p + p,
+.card-grid .trip-info p + p {
+  display: none;
+}
+
 .card-grid .project-info::after,
 .card-grid .trip-info::after {
   content: "View details";
@@ -525,6 +530,7 @@ body.modal-open {
 
 .modal-prev { left: 1rem; }
 .modal-next { right: 1rem; }
+
 .modal-counter {
   position: absolute;
   bottom: 0.75rem;
@@ -579,6 +585,61 @@ body.modal-open {
 
 .modal-body p {
   max-width: 75ch;
+}
+
+.modal-text p + p {
+  margin-top: 1rem;
+}
+
+.modal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.modal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-link svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.modal-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.modal-link.primary {
+  background: #E8E8E8;
+  border-color: transparent;
+  color: #1A1F2B;
+}
+
+.modal-link.primary:hover {
+  background: #fff;
+}
+
+.modal-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 .modal-close:focus-visible,
@@ -650,7 +711,7 @@ body.modal-open {
   }
 
   header a {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
   }
 
   h2 {
