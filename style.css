@@ -17,7 +17,7 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  animation: bgFade 10s infinite ease-in-out;
+  background: #060a1a;
   text-align: center;
   margin: 0;
   padding: 0;
@@ -25,11 +25,32 @@ body {
   overflow-x: hidden;
 }
 
-@keyframes bgFade {
-  0%   { background-color: #1A1F2B; }  
-  33%  { background-color: #2C3539; }  
-  66%  { background-color: #2C3E50; }  
-  100% { background-color: #1A1F2B; }
+/* Background: a calm night gradient with two soft glows. script.js shifts
+   the colours and glow positions from section to section as the page
+   scrolls, and draws the drifting particles on the canvas. */
+.scene {
+  --sky-top: #060a1a;
+  --sky-bottom: #0d1533;
+  --glow-a: rgba(70, 100, 200, 0.3);
+  --glow-b: rgba(120, 80, 200, 0.18);
+  --glow-a-x: 20%;
+  --glow-a-y: 25%;
+  --glow-b-x: 80%;
+  --glow-b-y: 70%;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at var(--glow-a-x) var(--glow-a-y), var(--glow-a), transparent 70%),
+    radial-gradient(50% 45% at var(--glow-b-x) var(--glow-b-y), var(--glow-b), transparent 70%),
+    linear-gradient(to bottom, var(--sky-top), var(--sky-bottom));
+}
+
+.scene-particles {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* Navigation */
@@ -42,7 +63,7 @@ header {
   justify-content: space-around;
   align-items: center;
   padding: 0 2rem;
-  background: rgba(31, 31, 31, 0.7);
+  background: rgba(6, 8, 18, 0.55);
   backdrop-filter: blur(10px);
   z-index: 1000;
   transition: all 0.3s ease;
@@ -51,7 +72,7 @@ header {
 }
 
 header.scrolled {
-  background: rgba(31, 31, 31, 0.95);
+  background: rgba(6, 8, 18, 0.8);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
 }
 
@@ -101,6 +122,7 @@ h2 {
   text-align: center;
   margin-bottom: 2.5rem;
   color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
 }
 
 h3 {
@@ -120,6 +142,7 @@ p {
 }
 
 .section-subtitle {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
   max-width: 60ch;
   margin: -1.5rem auto 2.5rem;
   font-size: 1rem;
@@ -132,8 +155,8 @@ p {
 
 /* Glass Card Design */
 .glass-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 14, 28, 0.55);
+  backdrop-filter: blur(12px);
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 2.5rem;
@@ -651,12 +674,10 @@ body.modal-open {
 
 /* Footer */
 .site-footer {
-  background: rgba(31, 31, 31, 0.9);
-  backdrop-filter: blur(10px);
-  padding: 2rem 1rem;
+  background: linear-gradient(to bottom, rgba(5, 5, 12, 0) 0%, rgba(5, 5, 12, 0.7) 50%, rgba(5, 5, 12, 0.9) 100%);
+  padding: 4rem 1rem 2rem;
   text-align: center;
-  border-top: 2px solid rgba(255, 255, 255, 0.1);
-  margin-top: 3rem;
+  margin-top: 1rem;
 }
 
 .prayer {
