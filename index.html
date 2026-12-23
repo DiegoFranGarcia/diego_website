@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Diego Garcia: software engineer. Projects, trips and how to get in touch.">
     <link rel="icon" href="images/main/wave_icon.webp" type="image/webp">
     <title>Diego Garcia</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,318 +11,128 @@
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="home">
+    <!-- Background: the Milky Way night sky, drawn by script.js -->
     <div class="scene" aria-hidden="true">
-        <canvas class="scene-particles"></canvas>
+        <canvas class="scene-canvas"></canvas>
     </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- Navigation -->
     <header id="navbar">
-        <a href="#aboutMe">About Me</a>
-        <a href="#projects">Projects</a>
-        <a href="#trips">Trips</a>
+        <nav class="nav-inner" aria-label="Main">
+            <a class="brand" href="index.html">Diego Garcia</a>
+            <div class="nav-links">
+            <a href="index.html" class="active" aria-current="page">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="trips.html">Trips</a>
+            </div>
+        </nav>
     </header>
 
-    <!-- About Section -->
-    <section id="aboutMe">
-        <h2>About me</h2>
-        <div class="glass-card">
-            <div class="about-container">
-                <img src="images/main/portrait.JPG" alt="Picture of myself" class="about-img">
-                <div class="about-text">
-                    <p>
-                        I'm Diego Garcia, a Computer Science major at the University of Missouri – Columbia (Mizzou), 
-                        with a strong interest in Data Science, Machine Learning, and software development.
-                    </p>
-                    <p>
-                        Outside of my technical work, I'm a big fan of soccer, Mizzou sports, and sports in general – especially football and baseball.
-                        I also enjoy traveling, staying active, cooking, exploring new technologies, and spending time with friends and family.
-                    </p>
-                    <p>
-                        Feel free to check out my Projects, Resume, or contact me if you would like to connect.
-                    </p>
-                    <div class="button-row">
-                        <a href="images/main/Diego_Garcia_Resume.pdf" target="_blank" title="Diego's Resume" class="resume-button">View My Resume</a>
-                        <a href="https://www.linkedin.com/in/diego-f-garciaa/" target="_blank">
-                            <img src="images/main/linkedinLogo.png" alt="LinkedIn Profile" class="social-icon">
-                        </a>
-                        <a href="https://github.com/DiegoFranGarcia/" target="_blank">
-                            <img src="images/main/github_logo.webp" alt="GitHub Profile" class="social-icon">
-                        </a>
+    <main id="main">
+        <!-- Intro -->
+        <section class="hero container">
+            <div class="hero-text">
+                <p class="eyebrow">Software Engineer</p>
+                <h1>Hi, I'm Diego Garcia</h1>
+                <p class="lead">
+                    Computer Science at the University of Missouri, with a strong interest in
+                    Data Science, Machine Learning, and software development.
+                </p>
+                <div class="button-row">
+                    <a class="btn btn-primary" href="projects.html">See my projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    <a class="btn btn-ghost" href="images/main/Diego_Garcia_Resume.pdf" target="_blank" rel="noopener">View my resume</a>
+                </div>
+            </div>
+            <img src="images/main/portrait.JPG" alt="Diego Garcia" class="hero-img">
+        </section>
+
+        <!-- About -->
+        <section id="about" class="container section">
+            <div class="glass-card about-card">
+                <h2>About me</h2>
+                <div class="about-columns">
+                    <div class="about-text">
+                        <p>
+                            I'm Diego Garcia, a Computer Science major at the University of Missouri – Columbia (Mizzou),
+                            with a strong interest in Data Science, Machine Learning, and software development.
+                        </p>
+                        <p>
+                            Outside of my technical work, I'm a big fan of soccer, Mizzou sports, and sports in general – especially football and baseball.
+                            I also enjoy traveling, staying active, cooking, exploring new technologies, and spending time with friends and family.
+                        </p>
+                        <p>
+                            Feel free to check out my <a href="projects.html">Projects</a>, my <a href="trips.html">Trips</a>,
+                            or <a href="#contact">get in touch</a> if you would like to connect.
+                        </p>
+                    </div>
+                    <div class="about-facts">
+                        <div>
+                            <h3>Focus</h3>
+                            <ul class="chips">
+                                <li>Data Science</li><li>Machine Learning</li><li>Software Development</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Outside of work</h3>
+                            <ul class="chips">
+                                <li>Soccer</li><li>Mizzou sports</li><li>Traveling</li><li>Cooking</li><li>Staying active</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects">
-        <h2>Projects</h2>
-        <p class="section-subtitle">More details and information about my projects can be found through my GitHub</p>
-
-        <div class="card-grid">
-        <!-- EarningsWatch -->
-        <div class="glass-card" data-link="https://diegofrangarcia.github.io/Earnings-Watch/" data-repo="https://github.com/DiegoFranGarcia/Earnings-Watch">
-            <div class="project-card">
-                <div class="project-gallery">
-                    <button class="proj-arrow proj-prev" aria-label="Previous slide">‹</button>
-                    <img src="images/earningswatch/ew1.png" alt="EarningsWatch screener" class="proj-slide active">
-                    <img src="images/earningswatch/ew2.png" alt="EarningsWatch company page" class="proj-slide">
-                    <img src="images/earningswatch/ew3.png" alt="EarningsWatch pipeline record" class="proj-slide">
-                    <img src="images/earningswatch/ew4.png" alt="EarningsWatch SQL in the browser" class="proj-slide">
-                    <img src="images/earningswatch/ew5.png" alt="EarningsWatch pipeline record" class="proj-slide">
-                    <img src="images/earningswatch/ew6.png" alt="EarningsWatch SQL in the browser" class="proj-slide">
-                    <button class="proj-arrow proj-next" aria-label="Next slide">›</button>
-                </div>
-                <div class="project-info">
-                    <h3>EarningsWatch</h3>
-                    <p>
-                        EarningsWatch flags public companies whose reported profits are outrunning their cash. It screens 17 years of SEC filings,
-                        more than 188 million financial statement numbers, for companies whose income is rising while their operating cash flow is not,
-                        a pattern accounting research links to lower-quality earnings and later restatements.
-                    </p>
-                    <p>
-                        The whole pipeline runs itself every business-day morning in under 10 minutes. Airflow pulls new filings from SEC EDGAR into S3,
-                        Spark on AWS EMR Serverless converts them to Parquet, Snowflake loads them, and dbt models and tests the warehouse. A circuit
-                        breaker keeps bad data off the site, which only updates after every test passes.
-                    </p>
-                    <p>
-                        The public site, built with SvelteKit, includes a screener, a page for every company, restatement and filing timeliness analysis,
-                        a record of the pipeline's own runs, and SQL you can run against the data right in your browser.
-                    </p>
-                </div>
+        <!-- Contact -->
+        <section id="contact" class="container section">
+            <h2>Get in touch</h2>
+            <p class="section-subtitle">The best ways to reach me or see more of my work.</p>
+            <div class="contact-grid">
+                <a class="glass-card contact-card" href="https://www.linkedin.com/in/diego-f-garciaa/" target="_blank" rel="noopener">
+                    <img src="images/main/linkedinLogo.png" alt="" class="contact-icon">
+                    <span class="contact-label">LinkedIn</span>
+                    <span class="contact-detail">diego-f-garciaa</span>
+                </a>
+                <a class="glass-card contact-card" href="https://github.com/DiegoFranGarcia/" target="_blank" rel="noopener">
+                    <img src="images/main/github_logo.webp" alt="" class="contact-icon">
+                    <span class="contact-label">GitHub</span>
+                    <span class="contact-detail">DiegoFranGarcia</span>
+                </a>
+                <a class="glass-card contact-card" href="images/main/Diego_Garcia_Resume.pdf" target="_blank" rel="noopener">
+                    <span class="contact-icon contact-icon-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+                    <span class="contact-label">Resume</span>
+                    <span class="contact-detail">View PDF</span>
+                </a>
+                <!-- To add your email, remove the comment marks around this card
+                     and put your address in both places:
+                <a class="glass-card contact-card" href="mailto:you@example.com">
+                    <span class="contact-icon contact-icon-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+                    <span class="contact-label">Email</span>
+                    <span class="contact-detail">you@example.com</span>
+                </a>
+                -->
             </div>
-        </div>
-
-        <div class="glass-card">
-            <div class="project-card">
-                <div class="project-info">
-                    <h3>Stock Dashboard</h3>
-                    <p>
-                        An end-to-end financial analytics platform that integrates a machine learning prediction model to forecast next-day directional stock movement. 
-                        Built with a FastAPI backend, PostgreSQL database, and real-time data caching, the dashboard displays live price data alongside ML confidence 
-                        scores using Chart.js visualizations. The model uses a Random Forest classifier trained on multi-window rolling averages 
-                        across 2, 5, 60, 250, and 1,000-day horizons, with over 1,000 days of historical data stored in a normalized SQLAlchemy schema
-                    </p>
-                </div>
-                <div class="project-gallery">
-                    <button class="proj-arrow proj-prev" aria-label="Previous slide">‹</button>
-                    <img src="images/stockdashboard/dash1.png" alt="Import code" class="proj-slide active">
-                    <img src="images/stockdashboard/dash2.png" alt="S&P 500 chart" class="proj-slide">
-                    <img src="images/stockdashboard/dash3.png" alt="Train data code" class="proj-slide">
-                    <button class="proj-arrow proj-next" aria-label="Next slide">›</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- MLB Predictor -->
-        <div class="glass-card">
-            <div class="project-card">
-                <div class="project-gallery">
-                    <button class="proj-arrow proj-prev" aria-label="Previous slide">‹</button>
-                    <img src="images/mlbpredictor/royals_win_pct.jpeg" alt="MLB Predictor Home" class="proj-slide active">
-                    <img src="images/mlbpredictor/royals_era.jpeg" alt="MLB Predictor Home" class="proj-slide">
-                    <img src="images/mlbpredictor/matrix_home.jpeg" alt="Standings Page" class="proj-slide">
-                    <img src="images/mlbpredictor/matrix_away.jpeg" alt="Predictions Page" class="proj-slide">
-                    <img src="images/mlbpredictor/home_ops.jpeg" alt="Teams Page" class="proj-slide">
-                    <img src="images/mlbpredictor/home_era.jpeg" alt="Teams Page" class="proj-slide">
-                    <img src="images/mlbpredictor/away_ops.jpeg" alt="Teams Page" class="proj-slide">
-                    <img src="images/mlbpredictor/away_era.jpeg" alt="Teams Page" class="proj-slide">
-                    <button class="proj-arrow proj-next" aria-label="Next slide">›</button>
-                </div>
-                <div class="project-info">
-                    <h3>MLB Predictor</h3>
-                    <p>
-                        MLB Predictor is my first Machine Learning project, where I built a model to predict the outcomes of Major League Baseball games.
-                        It extracts data from the MLB API, using team-centric stats like ERA, OPS, and WHIP to inform its predictions. This was such an enjoyable project as I explored how to manipulate
-                        display data with different types of charts and graphs using the Matplotlib library. Pictured are some graphs I created using some of the data I extracted.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Stock Predictor -->
-        <div class="glass-card">
-            <div class="project-card">
-                <div class="project-info">
-                    <h3>Stock Predictor</h3>
-                    <p>Stock Predictor is another Machine Learning project I built to follow and predict the S&P 500 index. I am planning to add more to this project by streaming live
-                        data and incorporating real-time predictions, not just with the S&P 500, but with many more individual stocks as well. So far, this project predicts if the S&P 500 will go up or down
-                        in the following day. The model uses historical price data, trading volume, and other relevant features like the rolling averages to make its predictions.
-                    </p>
-                </div>
-                <div class="project-gallery">
-                    <button class="proj-arrow proj-prev" aria-label="Previous slide">‹</button>
-                    <img src="images/stockpredictor/import_data.jpeg" alt="Import code" class="proj-slide active">
-                    <img src="images/stockpredictor/sp500.jpeg" alt="S&P 500 chart" class="proj-slide">
-                    <img src="images/stockpredictor/train_data.jpeg" alt="Train data code" class="proj-slide">
-                    <img src="images/stockpredictor/backtest.jpeg" alt="Backtest code" class="proj-slide">
-                    <button class="proj-arrow proj-next" aria-label="Next slide">›</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- QuizMe -->
-        <div class="glass-card">
-            <div class="project-card">
-                <div class="project-gallery">
-                    <button class="proj-arrow proj-prev" aria-label="Previous slide">‹</button>
-                    <img src="images/quizmeimages/home-page.jpeg" alt="QuizMe Home" class="proj-slide active">
-                    <img src="images/quizmeimages/create-quiz.jpeg" alt="Create Quiz" class="proj-slide">
-                    <img src="images/quizmeimages/take-quiz.jpeg" alt="Take Quiz" class="proj-slide">
-                    <img src="images/quizmeimages/results.jpeg" alt="Results page" class="proj-slide">
-                    <button class="proj-arrow proj-next" aria-label="Next slide">›</button>
-                </div>
-                <div class="project-info">
-                    <h3>QuizMe</h3>
-                    <p>
-                        QuizMe is a lightweight quiz-builder I developed with the MERN stack—
-                        MongoDB, Express.js, React, and Node.js—that runs entirely in the
-                        browser for a single user. It lets you design unlimited quizzes with
-                        rich-text questions and multiple answer formats, take them instantly,
-                        and receive immediate scores. Every attempt is stored in MongoDB so you
-                        can revisit past results and track your progress over time. With a
-                        responsive React interface and a clean Express API, QuizMe showcases my
-                        ability to craft a focused full-stack app that delivers a streamlined,
-                        self-contained learning tool without logins, sharing links, or external
-                        services.
-                    </p>
-                </div>
-            </div>
-        </div>
-        </div>
-    </section>
-
-    <!-- Trips Section -->
-    <section id="trips">
-        <h2>Trips</h2>
-
-        <div class="card-grid">
-        <div class="glass-card">
-            <div class="trip-card">
-                <div class="trip-slideshow" data-interval="4000">
-                    <img src="images/cincyimages/cincy1.jpeg" alt="Cincy" class="slide active">
-                    <img src="images/cincyimages/cincy2.jpeg" alt="Cincy" class="slide">
-                    <img src="images/cincyimages/cincy3.jpeg" alt="Cincy" class="slide">
-                    <img src="images/cincyimages/cincy4.jpeg" alt="Cincy" class="slide">
-                    <img src="images/cincyimages/cincy5.jpeg" alt="Cincy" class="slide">
-                    <img src="images/cincyimages/cincy6.jpeg" alt="Cincy" class="slide">
-                </div>
-                <div class="trip-info">
-                    <h3>Cincinnati · June 2026</h3>
-                    <p>
-                        I moved to Cincinnati from Kansas City to start as a Software Engineer. Excited to explore and live in a new city.
-                        Pictures of what I have explored so far.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="glass-card">
-            <div class="trip-card">
-                <div class="trip-info">
-                    <h3>Colombia · December 2025</h3>
-                    <p>
-                        I traveled to Cali, Colombia to explore the culture and try new foods. While I was there, 
-                        I saw many beautiful sights and met a lot of friendly people.
-                    </p>
-                </div>
-                <div class="trip-slideshow" data-interval="4000">
-                    <img src="images/colombiaimages/colombia1.jpeg" alt="Colombia" class="slide active">
-                    <img src="images/colombiaimages/colombia2.jpeg" alt="Colombia" class="slide">
-                    <img src="images/colombiaimages/colombia3.jpeg" alt="Colombia" class="slide">
-                    <img src="images/colombiaimages/colombia4.jpeg" alt="Colombia" class="slide">
-                    <img src="images/colombiaimages/colombia5.jpeg" alt="Colombia" class="slide">
-                </div>
-            </div>
-        </div>
-
-        <div class="glass-card">
-            <div class="trip-card">
-                <div class="trip-slideshow" data-interval="4000">
-                    <img src="images/mexicoimages/mexico1.jpeg" alt="Mexico" class="slide active">
-                    <img src="images/mexicoimages/mexico2.jpeg" alt="Mexico" class="slide">
-                    <img src="images/mexicoimages/mexico3.jpeg" alt="Mexico" class="slide">
-                    <img src="images/mexicoimages/mexico4.jpeg" alt="Mexico" class="slide">
-                    <img src="images/mexicoimages/mexico5.jpeg" alt="Mexico" class="slide">
-                </div>
-                <div class="trip-info">
-                    <h3>Mexico · June 2025</h3>
-                    <p>
-                        I visit Mexico often, visiting my family in their small hometown. While on my trip, I celebrated my cousin's wedding
-                        and enjoyed the beach afterwards.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="glass-card">
-            <div class="trip-card">
-                <div class="trip-info">
-                    <h3>Las Vegas · May 2025</h3>
-                    <p>
-                        Visited Las Vegas for the first time with my friends. Lost a large
-                        chunk of change in the casinos, but had a great time exploring the city
-                        and enjoying the nightlife.
-                    </p>
-                </div>
-                <div class="trip-slideshow" data-interval="3500">
-                    <img src="images/vegasimages/vegas_photo1.jpeg" alt="Las Vegas" class="slide active">
-                    <img src="images/vegasimages/vegas_photo2.jpeg" alt="Las Vegas" class="slide">
-                    <img src="images/vegasimages/vegas_photo3.jpeg" alt="Las Vegas" class="slide">
-                    <img src="images/vegasimages/vegas_photo4.jpeg" alt="Las Vegas" class="slide">
-                </div>
-            </div>
-        </div>
-        </div>
-    </section>
-
-    <!-- Detail Modal -->
-    <div class="modal" id="detailModal" aria-hidden="true">
-        <div class="modal-backdrop" data-close></div>
-        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <button class="modal-close" type="button" data-close aria-label="Close">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-            </button>
-            <div class="modal-viewer">
-                <button class="modal-arrow modal-prev" type="button" aria-label="Previous photo">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-                </button>
-                <img class="modal-image" src="" alt="">
-                <button class="modal-arrow modal-next" type="button" aria-label="Next photo">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-                </button>
-                <span class="modal-counter"></span>
-            </div>
-            <div class="modal-thumbs"></div>
-            <div class="modal-body">
-                <h3 id="modalTitle"></h3>
-                <div class="modal-text"></div>
-                <div class="modal-links"></div>
-            </div>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="site-footer">
         <p class="prayer">
             Lord Jesus Christ, Son of God, have mercy upon me, a sinner
         </p>
-        <div class="footer-row">
-            <img src="images/main/Missouri-Tigers-logo.png" width="60" alt="Mizzou">
-            <img src="images/main/raiders_logo.png" width="50" alt="Raiders">
-            <img src="images/main/Royals_logo.png" width="55" height="60" alt="Royals">
-            <img src="images/main/Real_Madrid_CF.svg.png" width="45" alt="Real Madrid">
-        </div>
         <p>&copy; <span id="year"></span> Diego Garcia. All rights reserved.</p>
         <div class="footer-links">
-            <a href="#aboutMe">About Me</a>
-            <a href="#projects">Projects</a>
-            <a href="#trips">Trips</a>
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="trips.html">Trips</a>
+            <a href="index.html#contact">Contact</a>
         </div>
     </footer>
 
-    <!-- Link to external JavaScript file -->
+    <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

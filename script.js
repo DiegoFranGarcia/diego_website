@@ -8,72 +8,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   
   // ==================== BACKGROUND ====================
-  // Outer space: nebulae, the Milky Way and stars, drifting past as the page
-  // scrolls, with each section reaching a region of different colours.
+  // A quiet, dim Milky Way night sky. It drifts as the page scrolls, and every page
+  // starts at its own stretch of the sky so moving between pages feels like
+  // travelling along it.
   const scene = document.querySelector('.scene');
   if (scene) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-    const mix = (a, b, t) => a + (b - a) * t;
+    const look = { gas1: [0.3, 0.36, 0.56], gas2: [0.3, 0.36, 0.56], gas3: [0.7, 0.52, 0.4], glow: 1.0 };
 
-    // One look per section: sky top, sky bottom, the two glows (red, green,
-    // blue, opacity) and where the glows sit on screen (x %, y %).
-    const looks = [
-      { id: 'aboutMe',  top: [4, 6, 14], bottom: [8, 11, 24], a: [90, 105, 150, 0.14], b: [150, 120, 100, 0.08], pa: [45, 20], pb: [55, 75],
-        gas1: [0.3, 0.36, 0.56], gas2: [0.3, 0.36, 0.56], gas3: [0.7, 0.52, 0.4], glow: 1.0 },
-      { id: 'projects', top: [4, 6, 14], bottom: [8, 11, 24], a: [90, 105, 150, 0.14], b: [150, 120, 100, 0.08], pa: [60, 25], pb: [40, 80],
-        gas1: [0.3, 0.36, 0.56], gas2: [0.3, 0.36, 0.56], gas3: [0.7, 0.52, 0.4], glow: 1.0 },
-      { id: 'trips',    top: [4, 6, 14], bottom: [8, 11, 24], a: [90, 105, 150, 0.14], b: [150, 120, 100, 0.08], pa: [40, 30], pb: [60, 70],
-        gas1: [0.3, 0.36, 0.56], gas2: [0.3, 0.36, 0.56], gas3: [0.7, 0.52, 0.4], glow: 1.0 },
-      { sel: '.site-footer', top: [4, 6, 14], bottom: [14, 11, 14], a: [150, 110, 80, 0.10], b: [90, 105, 150, 0.08], pa: [50, 95], pb: [50, 20],
-        gas1: [0.3, 0.36, 0.56], gas2: [0.3, 0.36, 0.56], gas3: [0.7, 0.52, 0.4], glow: 0.9 }
-    ];
-    // Where each section's middle is on the page, refreshed on resize/load
-    let marks = [];
-    function measure() {
-      marks = looks.map((l) => {
-        const el = l.id ? document.getElementById(l.id) : document.querySelector(l.sel);
-        if (!el) return null;
-        const r = el.getBoundingClientRect();
-        return window.scrollY + r.top + r.height / 2;
-      });
-    }
-    // 0 at the first section's middle, 1 at the second's, and so on
-    function sectionPosition() {
-      const y = window.scrollY + window.innerHeight / 2;
-      for (let i = 0; i < marks.length - 1; i++) {
-        if (marks[i] == null || marks[i + 1] == null) continue;
-        if (y <= marks[i + 1]) return i + clamp((y - marks[i]) / (marks[i + 1] - marks[i]), 0, 1);
-      }
-      return marks.length - 1;
-    }
-    const rgb = (c) => `rgb(${c.map(Math.round).join(', ')})`;
-    const rgba = (c) => `rgba(${c.slice(0, 3).map(Math.round).join(', ')}, ${c[3].toFixed(3)})`;
-    function paint(pos) {
-      const i = Math.min(Math.floor(pos), looks.length - 2);
-      const t = pos - i;
-      const s = t * t * (3 - 2 * t); // ease between sections
-      const L0 = looks[i], L1 = looks[i + 1];
-      const lerp = (a, b) => a.map((v, k) => mix(v, b[k], s));
-      const st = scene.style;
-      st.setProperty('--sky-top', rgb(lerp(L0.top, L1.top)));
-      st.setProperty('--sky-bottom', rgb(lerp(L0.bottom, L1.bottom)));
-      st.setProperty('--glow-a', rgba(lerp(L0.a, L1.a)));
-      st.setProperty('--glow-b', rgba(lerp(L0.b, L1.b)));
-      const pa = lerp(L0.pa, L1.pa), pb = lerp(L0.pb, L1.pb);
-      st.setProperty('--glow-a-x', pa[0].toFixed(1) + '%'); st.setProperty('--glow-a-y', pa[1].toFixed(1) + '%');
-      st.setProperty('--glow-b-x', pb[0].toFixed(1) + '%'); st.setProperty('--glow-b-y', pb[1].toFixed(1) + '%');
-      currentLook = { gas1: lerp(L0.gas1, L1.gas1), gas2: lerp(L0.gas2, L1.gas2), gas3: lerp(L0.gas3, L1.gas3), glow: mix(L0.glow, L1.glow, s) };
-    }
-
-    // ---------- Outer space ----------
-    // A deep-space view like a telescope photo: glowing nebulae with dark
-    // dust lanes, the faint band of the Milky Way, and stars in their real
-    // colours (blue-white, white, yellow, orange), a few of them bright with
-    // starburst spikes. Scrolling drifts slowly through it: the far nebulae
-    // barely move, nearer stars pass faster. Each section reaches a region
-    // with its own nebula colours. It only redraws while the page moves.
-    const canvas = scene.querySelector('.scene-particles');
+    // ---------- Night sky ----------
+    // A long, tilted band of the Milky Way with warm star clouds and dark
+    // dust lanes, and thousands of stars that are far denser inside the band.
+    // Nearer stars drift faster than far ones. It only redraws while the
+    // page moves.
+    const canvas = scene.querySelector('.scene-canvas');
 
     function makeSpace() {
       const gl = canvas.getContext('webgl', { antialias: false, alpha: false })
@@ -125,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
         vec3 glowStars(vec2 p, float scale) {
           vec2 q = p * scale;
           vec2 cell = floor(q), f = fract(q);
-          if (hash(cell + 21.0) > 0.35) return vec3(0.0);
+          if (hash(cell + 21.0) > 0.2) return vec3(0.0);
           vec2 pos = 0.3 + 0.4 * vec2(hash(cell + 4.4), hash(cell + 8.8));
           float px = uRes.y / 900.0;                         // keep sizes steady across screens
           float r = length((f - pos) * uRes.y / scale) / px;
@@ -161,27 +110,27 @@ document.addEventListener('DOMContentLoaded', () => {
           vec3 band = cool * halo * 0.10 + mix(cool, warm, core * 0.85) * core * (0.10 + 0.22 * smoothstep(0.35, 0.8, clouds));
           // pale blue star clouds scattered along the band
           band += vec3(0.32, 0.40, 0.62) * halo * smoothstep(0.55, 0.85, fbm(mp * 8.0 + 21.0)) * 0.12;
-          vec3 col = band * along * uGlow * 1.3 * (1.0 - 0.68 * rift);
+          vec3 col = band * along * uGlow * 0.55 * (1.0 - 0.68 * rift);
 
           // ---- deep navy night behind it all
-          col += vec3(0.008, 0.011, 0.024);
+          col += vec3(0.007, 0.009, 0.02);
 
           // ---- stars: dense, tiny and slightly blue, far denser inside the band
           float dense = halo * (1.0 - 0.7 * rift);
-          float boost = 1.0 + dense * 3.0;
-          col += stars(p + vec2(0.0, -s * 0.30), 260.0, 0.10, 0.0, 1.0 + dense * 4.0) * 0.45 * (1.0 - 0.5 * rift);
-          col += stars(p + vec2(0.0, -s * 0.34), 150.0, 0.16, 0.0, boost) * 0.6;
-          col += stars(p + vec2(0.0, -s * 0.44), 85.0, 0.16, 0.35, boost) * 1.15;
-          col += stars(p + vec2(0.0, -s * 0.58), 45.0, 0.10, 0.7, 1.0 + dense);
-          col += stars(p + vec2(0.0, -s * 0.74), 24.0, 0.06, 1.0, 1.0);
-          col += glowStars(p + vec2(0.0, -s * 0.9), 4.5);
+          float boost = 1.0 + dense * 1.6;
+          col += stars(p + vec2(0.0, -s * 0.30), 260.0, 0.06, 0.0, 1.0 + dense * 2.0) * 0.25 * (1.0 - 0.5 * rift);
+          col += stars(p + vec2(0.0, -s * 0.34), 150.0, 0.09, 0.0, boost) * 0.38;
+          col += stars(p + vec2(0.0, -s * 0.44), 85.0, 0.10, 0.35, boost) * 0.6;
+          col += stars(p + vec2(0.0, -s * 0.58), 45.0, 0.06, 0.7, 1.0 + dense * 0.5) * 0.6;
+          col += stars(p + vec2(0.0, -s * 0.74), 24.0, 0.035, 1.0, 1.0) * 0.6;
+          col += glowStars(p + vec2(0.0, -s * 0.9), 4.5) * 0.45;
           // unresolved starlight: a fine grain that makes the band glow like a photo
           float grain = hash(floor(gl_FragCoord.xy) + floor(mp * 40.0));
-          col += vec3(0.75, 0.78, 0.9) * pow(grain, 18.0) * dense * 0.35;
+          col += vec3(0.75, 0.78, 0.9) * pow(grain, 18.0) * dense * 0.12;
 
           // ---- soft vignette, so the edges fall away into darkness
           float v = smoothstep(1.25, 0.35, length(p * vec2(0.9, 1.0)));
-          col *= mix(0.55, 1.0, v);
+          col *= mix(0.4, 1.0, v);
 
           // gentle tone curve so bright stars don't clip harshly
           col = col / (1.0 + col * 0.6);
@@ -267,21 +216,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const space = makeSpace() || makeParticles();
-    let currentLook = { gas1: looks[0].gas1, gas2: looks[0].gas2, gas3: looks[0].gas3, glow: looks[0].glow };
+
+    // Where this page starts along the sky (in screen heights)
+    const page = document.body.dataset.page;
+    const itemIndex = (list) => Math.max(0, list.findIndex((x) => x.id === new URLSearchParams(location.search).get('id')));
+    const skyStart = {
+      home: 0,
+      projects: 1.4,
+      trips: 2.8,
+      project: typeof PROJECTS !== 'undefined' ? 4.2 + itemIndex(PROJECTS) * 0.8 : 4.2,
+      trip: typeof TRIPS !== 'undefined' ? 9 + itemIndex(TRIPS) * 0.8 : 9
+    }[page] || 0;
+    const offset = () => skyStart * window.innerHeight;
 
     // The view glides toward the scroll position instead of jumping, and
     // only redraws while something is changing
-    let shown = 0, target = 0, scrollShown = window.scrollY, running = false;
+    let scrollShown = window.scrollY, running = false;
     function frame(time) {
-      target = sectionPosition();
       const scrollTarget = window.scrollY;
-      const ease = reduceMotion ? 1 : 0.12;
-      shown += (target - shown) * ease;
-      scrollShown += (scrollTarget - scrollShown) * ease;
-      const settled = Math.abs(target - shown) < 0.001 && Math.abs(scrollTarget - scrollShown) < 0.5;
-      if (settled) { shown = target; scrollShown = scrollTarget; }
-      paint(shown);
-      space.draw(scrollShown, currentLook, time);
+      scrollShown += (scrollTarget - scrollShown) * (reduceMotion ? 1 : 0.12);
+      const settled = Math.abs(scrollTarget - scrollShown) < 0.5;
+      if (settled) scrollShown = scrollTarget;
+      space.draw(scrollShown + offset(), look, time);
       if (!settled || space.animated) requestAnimationFrame(frame);
       else running = false;
     }
@@ -289,181 +245,288 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!running) { running = true; requestAnimationFrame(frame); }
     }
 
-    measure();
     space.resize();
-    shown = target = sectionPosition();
-    paint(shown);
     window.addEventListener('scroll', request, { passive: true });
-    window.addEventListener('resize', () => { measure(); space.resize(); request(); });
-    window.addEventListener('load', () => { measure(); request(); }); // images change the page height
+    window.addEventListener('resize', () => { space.resize(); request(); });
     request();
   }
 
-  // Navbar scroll effect
-  window.addEventListener('scroll', () => {
-    const navbar = document.getElementById('navbar');
-    if (navbar) {
-      if (window.scrollY > 100) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
+  // Navbar: a little more solid once the page has scrolled
+  const navbar = document.getElementById('navbar');
+  const onScroll = () => navbar && navbar.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ==================== PAGES ====================
+  // The Projects and Trips pages, and the page for each project and trip,
+  // are filled in from data.js.
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const icon = {
+    arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+    external: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+    github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>'
+  };
+  const chips = (tags, cls = '') => tags && tags.length
+    ? `<ul class="chips ${cls}">${tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
+  const paras = (list) => list.map((p) => `<p>${esc(p)}</p>`).join('');
+  const currentId = new URLSearchParams(location.search).get('id');
+  const page = document.body.dataset.page;
+  const list = document.getElementById('list');
+  const detail = document.getElementById('detail');
+
+  // ---------- Projects page ----------
+  if (page === 'projects' && list && typeof PROJECTS !== 'undefined') {
+    list.innerHTML = PROJECTS.map((p) => `
+      <a class="glass-card project-tile" href="project.html?id=${encodeURIComponent(p.id)}">
+        <div class="tile-media">
+          <img src="${esc(p.images[0].src)}" alt="${esc(p.images[0].alt)}" loading="lazy">
+        </div>
+        <div class="tile-body">
+          <h2 class="tile-title">${esc(p.title)}</h2>
+          <p>${esc(p.summary)}</p>
+          ${chips(p.tags, 'chips-small')}
+          <span class="tile-cta">View project ${icon.arrow}</span>
+        </div>
+      </a>`).join('');
+  }
+
+  // ---------- Trips page ----------
+  if (page === 'trips' && list && typeof TRIPS !== 'undefined') {
+    list.innerHTML = TRIPS.map((t) => `
+      <a class="glass-card trip-tile" href="trip.html?id=${encodeURIComponent(t.id)}">
+        <div class="tile-media">
+          <img src="${esc(t.images[0].src)}" alt="${esc(t.images[0].alt)}" loading="lazy">
+          <span class="tile-badge">${t.images.length} photos</span>
+        </div>
+        <div class="tile-body">
+          <p class="tile-meta">${esc(t.date)} · ${esc(t.place)}</p>
+          <h2 class="tile-title">${esc(t.title)}</h2>
+          <p>${esc(t.summary)}</p>
+          <span class="tile-cta">View trip ${icon.arrow}</span>
+        </div>
+      </a>`).join('');
+  }
+
+  // Previous / next links at the bottom of a project or trip page
+  function pager(items, index, href, noun) {
+    if (items.length < 2) return '';
+    const prev = items[(index - 1 + items.length) % items.length];
+    const next = items[(index + 1) % items.length];
+    return `
+      <nav class="pager" aria-label="More ${noun}s">
+        <a class="glass-card pager-link" href="${href}?id=${encodeURIComponent(prev.id)}">
+          <span class="pager-dir">${icon.back} Previous ${noun}</span>
+          <span class="pager-title">${esc(prev.title)}</span>
+        </a>
+        <a class="glass-card pager-link pager-next" href="${href}?id=${encodeURIComponent(next.id)}">
+          <span class="pager-dir">Next ${noun} ${icon.arrow}</span>
+          <span class="pager-title">${esc(next.title)}</span>
+        </a>
+      </nav>`;
+  }
+
+  function notFound(noun, back) {
+    document.title = `Not found · Diego Garcia`;
+    detail.innerHTML = `
+      <div class="glass-card not-found">
+        <h1>That ${noun} wasn't found</h1>
+        <p>The link may be old or mistyped.</p>
+        <a class="btn btn-primary" href="${back}">See all ${noun}s ${icon.arrow}</a>
+      </div>`;
+  }
+
+  // ---------- A project's own page ----------
+  if (page === 'project' && detail && typeof PROJECTS !== 'undefined') {
+    const index = PROJECTS.findIndex((p) => p.id === currentId);
+    if (index < 0) notFound('project', 'projects.html');
+    else {
+      const p = PROJECTS[index];
+      document.title = `${p.title} · Diego Garcia`;
+      const links = [
+        p.link && `<a class="btn btn-primary" href="${esc(p.link)}" target="_blank" rel="noopener">Visit live site ${icon.external}</a>`,
+        p.repo && `<a class="btn btn-ghost" href="${esc(p.repo)}" target="_blank" rel="noopener">${icon.github} View code</a>`
+      ].filter(Boolean).join('');
+      detail.innerHTML = `
+        <a class="back-link" href="projects.html">${icon.back} All projects</a>
+        <header class="detail-head">
+          <p class="eyebrow">Project</p>
+          <h1>${esc(p.title)}</h1>
+          <p class="lead">${esc(p.summary)}</p>
+          ${links ? `<div class="button-row">${links}</div>` : ''}
+        </header>
+        <div class="viewer glass-card" data-viewer></div>
+        <div class="detail-grid">
+          <article class="glass-card prose">
+            <h2>Overview</h2>
+            ${paras(p.description)}
+          </article>
+          <aside class="glass-card detail-aside">
+            ${p.tags && p.tags.length ? `<h3>Built with</h3>${chips(p.tags)}` : ''}
+            <h3>Screenshots</h3>
+            <p>${p.images.length} images. Click one to see it full screen.</p>
+          </aside>
+        </div>
+        ${pager(PROJECTS, index, 'project.html', 'project')}`;
+      makeViewer(detail.querySelector('[data-viewer]'), p.images);
+    }
+  }
+
+  // ---------- A trip's own page ----------
+  if (page === 'trip' && detail && typeof TRIPS !== 'undefined') {
+    const index = TRIPS.findIndex((t) => t.id === currentId);
+    if (index < 0) notFound('trip', 'trips.html');
+    else {
+      const t = TRIPS[index];
+      document.title = `${t.title} · Diego Garcia`;
+      detail.innerHTML = `
+        <a class="back-link" href="trips.html">${icon.back} All trips</a>
+        <header class="trip-hero">
+          <img src="${esc(t.images[0].src)}" alt="${esc(t.images[0].alt)}">
+          <div class="trip-hero-text">
+            <p class="eyebrow">${esc(t.date)} · ${esc(t.place)}</p>
+            <h1>${esc(t.title)}</h1>
+          </div>
+        </header>
+        <article class="glass-card prose trip-story">
+          <h2>The trip</h2>
+          ${paras(t.story)}
+        </article>
+        <h2 class="photos-title">Photos</h2>
+        <div class="photo-grid">
+          ${t.images.map((img, i) => `
+            <button type="button" class="photo" data-index="${i}" aria-label="Open photo ${i + 1} of ${t.images.length}">
+              <img src="${esc(img.src)}" alt="${esc(img.alt)}" loading="lazy">
+            </button>`).join('')}
+        </div>
+        ${pager(TRIPS, index, 'trip.html', 'trip')}`;
+      detail.querySelectorAll('.photo').forEach((btn) => {
+        btn.addEventListener('click', () => lightbox.open(t.images, +btn.dataset.index, btn));
+      });
+    }
+  }
+
+  // ---------- Photo viewer on a project page ----------
+  // A large screenshot with arrows and thumbnails; clicking it opens it full
+  // screen.
+  function makeViewer(root, images) {
+    const many = images.length > 1;
+    root.innerHTML = `
+      <div class="viewer-stage">
+        <button type="button" class="viewer-open" aria-label="View full screen">
+          <img class="viewer-img" src="" alt="">
+        </button>
+        ${many ? `<button type="button" class="round-btn viewer-prev" aria-label="Previous image">${icon.prev}</button>
+        <button type="button" class="round-btn viewer-next" aria-label="Next image">${icon.next}</button>
+        <span class="counter"></span>` : ''}
+        <span class="viewer-hint">${icon.expand} Full screen</span>
+      </div>
+      ${many ? `<div class="thumbs">${images.map((img, i) => `
+        <button type="button" class="thumb" aria-label="Show image ${i + 1}"><img src="${esc(img.src)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}`;
+    const img = root.querySelector('.viewer-img');
+    const counter = root.querySelector('.counter');
+    const thumbs = Array.from(root.querySelectorAll('.thumb'));
+    let at = 0;
+    function show(n) {
+      at = (n + images.length) % images.length;
+      img.src = images[at].src;
+      img.alt = images[at].alt;
+      if (counter) counter.textContent = `${at + 1} / ${images.length}`;
+      thumbs.forEach((t, i) => t.classList.toggle('active', i === at));
+      // keep the active thumbnail in view without scrolling the page
+      const strip = root.querySelector('.thumbs');
+      if (strip && thumbs[at]) {
+        const t = thumbs[at], left = t.offsetLeft - strip.offsetLeft;
+        if (left < strip.scrollLeft) strip.scrollLeft = left;
+        else if (left + t.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = left + t.offsetWidth - strip.clientWidth;
       }
     }
-  });
-  
-  // Trip slideshows
-  document.querySelectorAll('.trip-slideshow').forEach(show => {
-    const slides = Array.from(show.querySelectorAll('.slide'));
-    const interval = +show.dataset.interval || 4000;
-    let index = 0;
-    
-    setInterval(() => {
-      slides[index].classList.remove('active');
-      index = (index + 1) % slides.length;
-      slides[index].classList.add('active');
-    }, interval);
-  });
-  
-  // Project galleries
-  document.querySelectorAll('.project-gallery').forEach(gallery => {
-    const slides = Array.from(gallery.querySelectorAll('.proj-slide'));
-    let idx = 0;
-    
-    function go(n) {
-      slides[idx].classList.remove('active');
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add('active');
+    thumbs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+    if (many) {
+      root.querySelector('.viewer-prev').addEventListener('click', () => show(at - 1));
+      root.querySelector('.viewer-next').addEventListener('click', () => show(at + 1));
+      swipe(root.querySelector('.viewer-stage'), () => show(at + 1), () => show(at - 1));
     }
-    
-    const prevBtn = gallery.querySelector('.proj-prev');
-    const nextBtn = gallery.querySelector('.proj-next');
-    
-    if (prevBtn) prevBtn.addEventListener('click', () => go(idx - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => go(idx + 1));
-  });
-  // ==================== DETAIL MODAL ====================
-  const modal = document.getElementById('detailModal');
-  const modalImg = modal.querySelector('.modal-image');
-  const modalTitle = modal.querySelector('#modalTitle');
-  const modalText = modal.querySelector('.modal-text');
-  const modalThumbs = modal.querySelector('.modal-thumbs');
-  const modalCounter = modal.querySelector('.modal-counter');
-  const modalPrev = modal.querySelector('.modal-prev');
-  const modalNext = modal.querySelector('.modal-next');
-  const modalClose = modal.querySelector('.modal-close');
-  const modalLinks = modal.querySelector('.modal-links');
-  let photos = [];
-  let photoIdx = 0;
-  let lastFocused = null;
+    root.querySelector('.viewer-open').addEventListener('click', (e) =>
+      lightbox.open(images, at, e.currentTarget, (i) => show(i)));
+    show(0);
+  }
 
-  function showPhoto(n) {
-    photoIdx = (n + photos.length) % photos.length;
-    modalImg.src = photos[photoIdx].src;
-    modalImg.alt = photos[photoIdx].alt;
-    modalCounter.textContent = `${photoIdx + 1} / ${photos.length}`;
-    modalThumbs.querySelectorAll('.modal-thumb').forEach((thumb, i) => {
-      thumb.classList.toggle('active', i === photoIdx);
+  // Swipe left / right on touch screens
+  function swipe(el, onLeft, onRight) {
+    let x0 = null, y0 = null;
+    el.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? onLeft : onRight)();
+      x0 = null;
     });
   }
 
-  function openModal(card) {
-    const slides = Array.from(card.querySelectorAll('.proj-slide, .slide'));
-    photos = slides.map(img => ({ src: img.getAttribute('src'), alt: img.alt }));
-    // Start on whichever photo the card is currently showing
-    const startIdx = Math.max(0, slides.findIndex(s => s.classList.contains('active')));
-
-    modalTitle.textContent = card.querySelector('h3').textContent;
-    modalText.innerHTML = '';
-    card.querySelectorAll('.project-info p, .trip-info p').forEach(p => {
-      modalText.appendChild(p.cloneNode(true));
-    });
-
-    modalThumbs.innerHTML = '';
-    photos.forEach((photo, i) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'modal-thumb';
-      btn.setAttribute('aria-label', `Show photo ${i + 1}`);
-      const img = document.createElement('img');
-      img.src = photo.src;
-      img.alt = '';
-      btn.appendChild(img);
-      btn.addEventListener('click', () => showPhoto(i));
-      modalThumbs.appendChild(btn);
-    });
-
-    const multiple = photos.length > 1;
-    modalPrev.hidden = !multiple;
-    modalNext.hidden = !multiple;
-    modalThumbs.hidden = !multiple;
-    modalCounter.hidden = !multiple;
-
-    // Optional links: data-link (live site) and data-repo (code) on the card
-    modalLinks.innerHTML = '';
-    [['link', 'Visit live site', 'modal-link primary'], ['repo', 'View code on GitHub', 'modal-link']].forEach(([key, label, cls]) => {
-      const url = card.dataset[key];
-      if (!url) return;
-      const a = document.createElement('a');
-      a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.className = cls;
-      a.innerHTML = `${label}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>`;
-      modalLinks.appendChild(a);
-    });
-    modalLinks.hidden = modalLinks.children.length === 0;
-
-    lastFocused = document.activeElement;
-    showPhoto(startIdx);
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('modal-open');
-    modalClose.focus();
-  }
-
-  function closeModal() {
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('modal-open');
-    if (lastFocused) lastFocused.focus();
-  }
-
-  // Make each project/trip card open the modal
-  document.querySelectorAll('.card-grid .glass-card').forEach(card => {
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', `View details: ${card.querySelector('h3').textContent}`);
-    card.addEventListener('click', () => openModal(card));
-    card.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openModal(card);
-      }
-    });
-  });
-
-  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModal));
-  modalPrev.addEventListener('click', () => showPhoto(photoIdx - 1));
-  modalNext.addEventListener('click', () => showPhoto(photoIdx + 1));
-
-  document.addEventListener('keydown', e => {
-    if (!modal.classList.contains('open')) return;
-    if (e.key === 'Escape') closeModal();
-    if (e.key === 'ArrowLeft' && photos.length > 1) showPhoto(photoIdx - 1);
-    if (e.key === 'ArrowRight' && photos.length > 1) showPhoto(photoIdx + 1);
-    // Keep Tab focus inside the modal
-    if (e.key === 'Tab') {
-      const focusable = Array.from(modal.querySelectorAll('button:not([hidden]), a[href]'))
-        .filter(el => el.offsetParent !== null);
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
+  // ---------- Full-screen photo view ----------
+  const lightbox = (() => {
+    let box = null, images = [], at = 0, opener = null, onChange = null;
+    function build() {
+      box = document.createElement('div');
+      box.className = 'lightbox';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', 'Photo viewer');
+      box.innerHTML = `
+        <button type="button" class="round-btn lightbox-close" aria-label="Close">${icon.close}</button>
+        <button type="button" class="round-btn lightbox-prev" aria-label="Previous photo">${icon.prev}</button>
+        <img class="lightbox-img" src="" alt="">
+        <button type="button" class="round-btn lightbox-next" aria-label="Next photo">${icon.next}</button>
+        <span class="counter"></span>`;
+      document.body.appendChild(box);
+      box.addEventListener('click', (e) => { if (e.target === box) close(); });
+      box.querySelector('.lightbox-close').addEventListener('click', close);
+      box.querySelector('.lightbox-prev').addEventListener('click', () => show(at - 1));
+      box.querySelector('.lightbox-next').addEventListener('click', () => show(at + 1));
+      swipe(box, () => show(at + 1), () => show(at - 1));
+      document.addEventListener('keydown', (e) => {
+        if (!box.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(at - 1);
+        else if (e.key === 'ArrowRight') show(at + 1);
+        else if (e.key === 'Tab') { // keep focus inside
+          const f = Array.from(box.querySelectorAll('button')).filter((b) => !b.hidden);
+          const i = f.indexOf(document.activeElement);
+          e.preventDefault();
+          f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+        }
+      });
     }
-  });
+    function show(n) {
+      at = (n + images.length) % images.length;
+      const img = box.querySelector('.lightbox-img');
+      img.src = images[at].src;
+      img.alt = images[at].alt;
+      box.querySelector('.counter').textContent = `${at + 1} / ${images.length}`;
+      if (onChange) onChange(at);
+    }
+    function open(list, index, from, changed) {
+      if (!box) build();
+      images = list; opener = from || null; onChange = changed || null;
+      const many = images.length > 1;
+      box.querySelector('.lightbox-prev').hidden = !many;
+      box.querySelector('.lightbox-next').hidden = !many;
+      box.querySelector('.counter').hidden = !many;
+      show(index);
+      box.classList.add('open');
+      document.body.classList.add('no-scroll');
+      box.querySelector('.lightbox-close').focus();
+    }
+    function close() {
+      box.classList.remove('open');
+      document.body.classList.remove('no-scroll');
+      if (opener) opener.focus();
+    }
+    return { open };
+  })();
 });

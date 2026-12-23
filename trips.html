@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Places Diego Garcia has traveled, with photos.">
+    <link rel="icon" href="images/main/wave_icon.webp" type="image/webp">
+    <title>Trips · Diego Garcia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="trips">
+    <!-- Background: the Milky Way night sky, drawn by script.js -->
+    <div class="scene" aria-hidden="true">
+        <canvas class="scene-canvas"></canvas>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navigation -->
+    <header id="navbar">
+        <nav class="nav-inner" aria-label="Main">
+            <a class="brand" href="index.html">Diego Garcia</a>
+            <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="trips.html" class="active" aria-current="page">Trips</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="container section page-head">
+            <p class="eyebrow">Travel</p>
+            <h1>Trips</h1>
+            <p class="lead">Places I have been and the photos I took there</p>
+        </section>
+
+        <section class="container">
+            <div class="trip-list" id="list"></div>
+            <noscript><p class="notice">Turn on JavaScript to see this page.</p></noscript>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p class="prayer">
+            Lord Jesus Christ, Son of God, have mercy upon me, a sinner
+        </p>
+        
+        <p>&copy; <span id="year"></span> Diego Garcia. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="trips.html">Trips</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
