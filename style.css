@@ -397,6 +397,23 @@ button:focus-visible {
   border-left: 1px solid var(--line);
 }
 
+.fact {
+  font-weight: 600;
+  line-height: 1.45;
+  color: #fff;
+}
+
+.fact + .fact {
+  margin-top: 0.8rem;
+}
+
+.fact span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -969,24 +986,6 @@ a.pager-link {
   margin-bottom: 1rem;
 }
 
-.footer-row {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-  margin: 1rem 0;
-  flex-wrap: wrap;
-}
-
-.footer-row img {
-  transition: transform 0.3s ease, filter 0.3s ease;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-}
-
-.footer-row img:hover {
-  transform: translateY(-5px) scale(1.1);
-  filter: drop-shadow(0 8px 16px rgba(192, 192, 192, 0.4));
-}
 
 .footer-links {
   display: flex;
